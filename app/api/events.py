@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List
 
@@ -10,12 +10,16 @@ router = APIRouter()
 
 
 @router.get("/", response_model=List[EventRead])
-async def read_events(db: AsyncSession = Depends(get_db)):
+async def read_events(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=100),
+    db: AsyncSession = Depends(get_db)
+):
     """
         Get a list of all active events.
         Shows basic info: title, date, venue, and ticket availability
      """
-    return await services.get_events_list(db)
+    return await services.get_events_list(db, skip=skip, limit=limit)
 
 
 @router.get("/{event_id}", response_model=EventDetailRead)

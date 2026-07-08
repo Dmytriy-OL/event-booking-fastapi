@@ -4,4 +4,8 @@ sqlalchemy>=2.0.0
 asyncpg
 pydantic[email]
 pydantic-settings
-dotenv
+python-dotenv
+slowapi
+pytest
+pytest-asyncio
+httpx

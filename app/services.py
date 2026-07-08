@@ -40,9 +40,9 @@ async def create_booking_service(db: AsyncSession, payload: BookingCreate):
 
 # ----------------- Events -------------------
 
-async def get_events_list(db: AsyncSession):
+async def get_events_list(db: AsyncSession, skip: int = 0, limit: int = 100):
     """Service to get all active events for the main page"""
-    return await crud.fetch_active_events(db)
+    return await crud.fetch_active_events(db, skip=skip, limit=limit)
 
 
 async def get_event_details(db: AsyncSession, event_id: int):

@@ -23,9 +23,9 @@ def get_base_event_query():
     ).outerjoin(Booking, Event.id == Booking.event_id).group_by(Event.id)
 
 
-async def fetch_active_events(db: AsyncSession):
+async def fetch_active_events(db: AsyncSession, skip: int = 0, limit: int = 100):
     """Gets a list of all ACTIVE events"""
-    query = get_base_event_query().where(Event.status == 'active')
+    query = get_base_event_query().where(Event.status == 'active').offset(skip).limit(limit)
 
     result = await db.execute(query)
     return result.mappings().all()
